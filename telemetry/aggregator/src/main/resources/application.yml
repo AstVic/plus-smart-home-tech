@@ -1,19 +1,13 @@
 spring:
   application:
     name: aggregator
-
-aggregator:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer-group-id: aggregator-group
-    poll-timeout: 1s
-    shutdown-timeout: 30s
-    consumer-properties:
-      auto.offset.reset: earliest
-      max.poll.records: 100
-    producer-properties:
-      acks: all
-      enable.idempotence: true
-    topics:
-      sensors: telemetry.sensors.v1
-      snapshots: telemetry.snapshots.v1
+  config:
+    import: configserver:http://localhost:8888
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        max-attempts: 6
+        initial-interval: 1000
+        multiplier: 1.1
+        max-interval: 2000
